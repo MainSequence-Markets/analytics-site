@@ -15,11 +15,3 @@ resources:
       automatic_redeployment:
         enabled: true
         tag_regex: null
-      navigation_link:
-        label: Markets Analytics
-        icon_key: line-chart
-        is_enabled: true
-        audiences:
-          organization_wide: true
-          team_uids: []
-          user_uids: []
