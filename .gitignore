@@ -1,2 +1,15 @@
-frontend/node_modules/
-frontend/dist/
+.ipynb_checkpoints
+.env
+.venv
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env.local
+.env.*.local

@@ -1,0 +1,25 @@
+api_version: 2.1.0
+name: markets-analytics-site
+resources:
+  - key: markets-analytics
+    kind: resource_release
+    spec:
+      release_kind: static_site
+      name: Markets Analytics
+      framework: vite
+      output_directory: dist
+      routing_mode: spa
+      spa_entry_file: /index.html
+      build_environment:
+        VITE_FASTAPI_RESOURCE_RELEASE_UID: "8cbc88af-c3ba-4a9f-9548-3ebd9594d020"
+      automatic_redeployment:
+        enabled: true
+        tag_regex: null
+      navigation_link:
+        label: Markets Analytics
+        icon_key: line-chart
+        is_enabled: true
+        audiences:
+          organization_wide: true
+          team_uids: []
+          user_uids: []
