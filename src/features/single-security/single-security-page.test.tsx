@@ -1,19 +1,10 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { SingleSecurityPage } from "./single-security-page";
 
 const pricingApiPost = vi.hoisted(() => vi.fn());
-let assetIdentifierFromUrl = "91_TLEVISA_17";
-
-vi.mock("react-router-dom", () => ({
-  useSearchParams: () => [
-    new URLSearchParams(
-      assetIdentifierFromUrl ? { asset_identifier: assetIdentifierFromUrl } : {},
-    ),
-    vi.fn(),
-  ],
-}));
 
 vi.mock("@/lib/runtime/markets-runtime", () => ({
   pricingApiPost,
@@ -29,10 +20,6 @@ vi.mock("@/lib/api/pricing-reference-data", () => ({
   }),
 }));
 
-vi.mock("@/features/portfolio-analytics/workflows/workflow-provider", () => ({
-  useAnalysisWorkflow: () => ({ frames: {} }),
-}));
-
 vi.mock("@/components/data-grid/frame-grid", () => ({
   FrameGrid: () => <div data-testid="single-security-grid" />,
 }));
@@ -45,14 +32,21 @@ vi.mock("@/components/charts/echart", () => ({
 afterEach(() => {
   cleanup();
   pricingApiPost.mockReset();
-  assetIdentifierFromUrl = "91_TLEVISA_17";
 });
+
+function renderPage(entry = "/single-security?asset_identifier=91_TLEVISA_17") {
+  render(
+    <MemoryRouter initialEntries={[entry]}>
+      <SingleSecurityPage />
+    </MemoryRouter>,
+  );
+}
 
 describe("SingleSecurityPage", () => {
   it("automatically values a URL asset once and exposes calculation activity", async () => {
     pricingApiPost.mockImplementation(() => new Promise(() => undefined));
 
-    render(<SingleSecurityPage />);
+    renderPage();
 
     await waitFor(() => expect(pricingApiPost).toHaveBeenCalledTimes(1));
     expect(pricingApiPost).toHaveBeenCalledWith(
@@ -76,9 +70,7 @@ describe("SingleSecurityPage", () => {
   });
 
   it("waits for an explicit asset when the URL has no identifier", async () => {
-    assetIdentifierFromUrl = "";
-
-    render(<SingleSecurityPage />);
+    renderPage("/single-security");
 
     expect(pricingApiPost).not.toHaveBeenCalled();
     expect(screen.getByText(/enter an asset identifier/i)).toBeTruthy();

@@ -7,7 +7,6 @@ import { FrameGrid } from "@/components/data-grid/frame-grid";
 import { EmptyState, KpiGrid, PageHeader, Panel, QueryMessage } from "@/components/ui/surfaces";
 import { usePricingMarketDataSets } from "@/lib/api/pricing-reference-data";
 import { pricingApiPost } from "@/lib/runtime/markets-runtime";
-import { useAnalysisWorkflow } from "@/features/portfolio-analytics/workflows/workflow-provider";
 import type { SingleSecurityResponse } from "@/lib/api/types";
 import { useAsyncMutation } from "@/lib/async-resource";
 import { frameRows } from "@/lib/frames/utils";
@@ -32,12 +31,8 @@ function SingleSecurityWorkbench({ initialAssetIdentifier }: { initialAssetIdent
   const [activeTab, setActiveTab] = useState("");
   const [requestedRun, setRequestedRun] = useState<"base" | "scenario">("base");
   const autoValuationAsset = useRef<string | null>(null);
-  const curveWorkflow = useAnalysisWorkflow("shock-studio");
-  const cachedMarketSets = curveWorkflow.frames.market_data_sets;
-  const marketSets = usePricingMarketDataSets(
-    Boolean(assetIdentifier.trim()) && !cachedMarketSets,
-  );
-  const marketSetsFrame = cachedMarketSets ?? marketSets.data;
+  const marketSets = usePricingMarketDataSets(Boolean(assetIdentifier.trim()));
+  const marketSetsFrame = marketSets.data;
   const analysis = useAsyncMutation<SingleSecurityResponse, boolean>({
     activityKey: ["single-security-valuation"],
     mutationFn: (withScenario: boolean, signal) =>
