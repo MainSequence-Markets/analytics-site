@@ -11,7 +11,7 @@ resources:
       routing_mode: spa
       spa_entry_file: /index.html
       build_environment:
-        VITE_FASTAPI_RESOURCE_RELEASE_UID: "8cbc88af-c3ba-4a9f-9548-3ebd9594d020"
+        VITE_FASTAPI_RESOURCE_RELEASE_UID: "f5cb74a8-b9bc-4ff2-933f-d44f1906915d"
       automatic_redeployment:
         enabled: true
         tag_regex: null
