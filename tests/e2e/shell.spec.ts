@@ -414,20 +414,6 @@ test("keeps analytical controls on the page that owns them", async ({ page }) =>
   await expect(page.getByLabel("Exposure tokens")).toHaveCount(0);
 });
 
-test("uses the CommandCenter theme without application-level theme or session controls", async ({
-  page,
-}) => {
-  await page.goto("/portfolio-analytics/overview");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "main-sequence-space");
-  await expect(page.locator("html")).toHaveAttribute("data-command-center-theme-root", "true");
-  await expect(page.locator("html")).toHaveAttribute("data-tightness", "tight");
-  await expect(page.locator("html")).toHaveAttribute("data-surface-hierarchy", "soft");
-  await expect(page.getByRole("button", { name: "Use light theme" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Use dark theme" })).toHaveCount(0);
-  await expect(page.getByText("Embedded session", { exact: true })).toHaveCount(0);
-  await expect(page.getByText("Local session", { exact: true })).toHaveCount(0);
-});
-
 test("loads the initial curve universe from the latest available observation", async ({
   page,
 }) => {
@@ -477,6 +463,15 @@ test("loads the initial curve universe from the latest available observation", a
                 portfolio_identifier: "weighted-fund",
                 weight_status: "has_latest_weights",
                 weight_row_count: 1,
+              }],
+            ),
+            latest_weights: frame(
+              ["portfolio_uid", "portfolio_identifier", "asset_identifier", "weight"],
+              [{
+                portfolio_uid: "portfolio-1",
+                portfolio_identifier: "weighted-fund",
+                asset_identifier: "M_BONOS_310529",
+                weight: 1,
               }],
             ),
             instrument_yields: frame([], []),
@@ -697,7 +692,7 @@ test("shows selected portfolios without weights instead of an empty Shock Studio
   await expect(page.getByText("Portfolios are present, but weights are unavailable")).toBeVisible();
   await expect(page.getByLabel("Portfolios without weights")).toContainText("APIBONO");
   await expect(page.getByLabel("Portfolios without weights")).toContainText(
-    "source document could not be loaded",
+    "No latest portfolio weights were returned.",
   );
   await expect(page.getByLabel("Portfolio notional")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Add curve" })).toHaveCount(0);

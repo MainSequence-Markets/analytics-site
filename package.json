@@ -1,6 +1,6 @@
 {
   "name": "marketsanalyticssite",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "scripts": {
     "dev": "vite",
@@ -15,7 +15,7 @@
     "@codemirror/commands": "^6.10.4",
     "@codemirror/state": "^6.7.1",
     "@codemirror/view": "^6.43.6",
-    "@dev-mainsequence/command-center-sdk": "^0.1.15",
+    "@dev-mainsequence/command-center-sdk": "^0.1.20",
     "ag-grid-community": "36.0.1",
     "ag-grid-react": "36.0.1",
     "echarts": "6.1.0",
