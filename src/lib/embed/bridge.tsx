@@ -35,7 +35,7 @@ export function initializeCommandCenterEmbed(): () => void {
   if (!parentOrigin) {
     useSessionStore.getState().initialize({ parentOrigin: null, userUid: null, user: null });
     console.warn(
-      "Embedded mode requires VITE_COMMAND_CENTER_ORIGIN; using the standalone theme fallback.",
+      "Embedded mode requires VITE_COMMAND_CENTER_ORIGIN; Command Center theme context is unavailable.",
     );
     return () => undefined;
   }

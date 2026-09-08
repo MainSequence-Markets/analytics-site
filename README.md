@@ -57,12 +57,13 @@ through its own CSP `frame-src` response.
 Parent theme and public-user context are kept in memory only. Tokens are never read from the URL,
 accepted from parent context, or persisted in browser storage.
 
-The application uses `@dev-mainsequence/command-center-sdk@^0.1.13` and consumes its public theme
+The application uses `@dev-mainsequence/command-center-sdk@^0.1.20` and consumes its public theme
 entrypoints rather than maintaining a parallel color system or depending on the former standalone
-theme package. Its standalone default is the canonical `main-sequence-space` preset.
-The Workbench host sends a package `themeId` and mode in each `initialize` message. A known preset
-ID is applied directly; an ID unavailable in the installed package falls back according to the
-host's light/dark mode. The complete portable package bundle is loaded in its documented order:
+theme package. Its standalone bootstrap uses the SDK's canonical `main-sequence-space` preset.
+The Workbench host owns theme selection and fallback, and sends the resolved package `themeId` and
+mode in each `initialize` message. Markets Analytics stores that context in memory and applies the
+exact SDK preset; it does not translate light/dark modes into preset IDs or choose a fallback theme.
+The complete portable package bundle is loaded in its documented order:
 fonts, base styles, utilities, markdown, AG Grid, React Flow, and React Grid Layout. Panels use the
 shared surface class, nested application chrome uses the package surface-hierarchy variables, and
 AG Grid derives font, spacing, header height, and row height from the active preset's tightness

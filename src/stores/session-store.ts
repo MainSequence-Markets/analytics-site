@@ -1,14 +1,11 @@
 import { create } from "zustand";
+import type { StaticSiteIframeThemeMode } from "@dev-mainsequence/command-center-sdk/embed";
 
 import {
   DEFAULT_APPLICATION_THEME_ID,
-  resolveCommandCenterContextTheme,
-  resolveThemeSelection,
-  themeIdForMode,
-  type ThemeMode,
 } from "@/themes/command-center-theme";
 
-export type { ThemeMode } from "@/themes/command-center-theme";
+export type ThemeMode = StaticSiteIframeThemeMode;
 export type EmbedUser = {
   id?: string;
   uid?: string;
@@ -31,8 +28,6 @@ type SessionState = {
     user?: EmbedUser | null;
     userUid?: string | null;
   }) => void;
-  setTheme: (theme: ThemeMode) => void;
-  setThemeId: (themeId: string) => void;
   clear: () => void;
 };
 
@@ -44,25 +39,19 @@ export const useSessionStore = create<SessionState>((set) => ({
   user: null,
   userUid: null,
   initialize: (session) =>
-    set(() => {
-      const preset = resolveCommandCenterContextTheme(session.themeId, session.theme);
+    set((current) => {
       const userUid = session.userUid ?? session.user?.user_uid ?? null;
       return {
         initialized: true,
         parentOrigin: session.parentOrigin ?? null,
-        theme: preset.mode,
-        themeId: preset.id,
+        theme: session.theme ?? current.theme,
+        themeId: session.themeId ?? current.themeId,
         user: session.user ?? (userUid
           ? { id: userUid, uid: userUid, user_uid: userUid }
           : null),
         userUid,
       };
     }),
-  setTheme: (theme) => set({ theme, themeId: themeIdForMode(theme) }),
-  setThemeId: (themeId) => {
-    const preset = resolveThemeSelection(themeId);
-    set({ theme: preset.mode, themeId: preset.id });
-  },
   clear: () =>
     set({
       initialized: false,
