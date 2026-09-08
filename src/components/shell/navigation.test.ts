@@ -86,6 +86,7 @@ describe("Fixed Income Analytics navigation", () => {
     expect(relativeValue.items.map((item) => item.label)).toEqual([
       "CETES",
       "TIIE vs M-Bond Relative Value",
+      "Test Meny",
     ]);
 
     expect(navigationLeafItems(group?.items ?? []).filter((item) => item.availability !== "planned")).toEqual([
@@ -110,6 +111,10 @@ describe("Fixed Income Analytics navigation", () => {
         href: "/fixed-income-analytics/tiie-vs-m-bond-relative-value",
       }),
       expect.objectContaining({
+        label: "Test Meny",
+        href: "/fixed-income-analytics/test-meny",
+      }),
+      expect.objectContaining({
         label: "Daily Movers",
         href: "/fixed-income-analytics/daily-movers",
       }),
@@ -121,6 +126,10 @@ describe("Fixed Income Analytics navigation", () => {
     expect(navigationLeafItems(relativeValue.items)).toContainEqual(expect.objectContaining({
       label: "TIIE vs M-Bond Relative Value",
       href: "/fixed-income-analytics/tiie-vs-m-bond-relative-value",
+    }));
+    expect(navigationLeafItems(relativeValue.items)).toContainEqual(expect.objectContaining({
+      label: "Test Meny",
+      href: "/fixed-income-analytics/test-meny",
     }));
   });
 });

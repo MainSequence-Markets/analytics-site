@@ -76,6 +76,7 @@ export const navigationSections: NavigationSection[] = [
         items: [
           { label: "CETES", href: "/fixed-income-analytics/cete-relative-value", icon: LineChart, requirement: "none" },
           { label: "TIIE vs M-Bond Relative Value", href: "/fixed-income-analytics/tiie-vs-m-bond-relative-value", icon: Scale, requirement: "none" },
+          { label: "Test Meny", href: "/fixed-income-analytics/test-meny", icon: FlaskConical, requirement: "none" },
         ],
       },
       { label: "Daily Movers", href: "/fixed-income-analytics/daily-movers", icon: ArrowUpDown, requirement: "none" },

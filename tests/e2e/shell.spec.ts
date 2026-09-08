@@ -163,10 +163,11 @@ test("renders the iframe-ready internal navigation", async ({ page }) => {
     .toBeVisible();
   await expect(page.getByText("Relative Value", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "CETES" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Test Meny" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Single Security" })).toBeVisible();
-  await page.getByRole("button", { name: "CETES" }).click();
-  await expect(page).toHaveURL(/\/fixed-income-analytics\/cete-relative-value$/);
-  await expect(page.getByRole("heading", { name: "CETE Relative Value" })).toBeVisible();
+  await page.getByRole("button", { name: "Test Meny" }).click();
+  await expect(page).toHaveURL(/\/fixed-income-analytics\/test-meny$/);
+  await expect(page.getByRole("heading", { name: "Hello World" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Debug request activity" })).toBeVisible();
   expect(consoleErrors).toEqual([]);
 });

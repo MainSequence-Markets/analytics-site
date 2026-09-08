@@ -74,6 +74,11 @@ const TiieMBondRelativeValuePage = lazy(() =>
     default: module.TiieMBondRelativeValuePage,
   })),
 );
+const TestMenyPage = lazy(() =>
+  import("@/features/fixed-income-analytics/test-meny-page").then((module) => ({
+    default: module.TestMenyPage,
+  })),
+);
 
 function PortfolioWorkspaceLayout() {
   return (
@@ -166,6 +171,7 @@ export const router = createBrowserRouter([
             path: "tiie-vs-m-bond-relative-value",
             element: <TiieMBondRelativeValuePage />,
           },
+          { path: "test-meny", element: <TestMenyPage /> },
           { path: "mexico-us-spread", element: <MexicoUSSpreadPage /> },
         ],
       },
