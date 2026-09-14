@@ -1,20 +1,69 @@
-import {
-  normalizeTabularFrameSource,
-  type TabularFrameSourceV1,
-} from "@dev-mainsequence/command-center-sdk/contracts";
 import { z } from "zod";
 
-export const TabularFrameSchema = z.unknown().transform((value, context): TabularFrameSourceV1 => {
-  const frame = normalizeTabularFrameSource(value);
-  if (frame) return frame;
-  context.addIssue({
-    code: "custom",
-    message: "Expected a core.tabular_frame@v1 payload",
-  });
-  return z.NEVER;
+const TabularFrameFieldSchema = z.object({
+  key: z.string().trim().min(1),
+  label: z.string().optional(),
+  description: z.string().nullable().optional(),
+  type: z.enum([
+    "string",
+    "number",
+    "integer",
+    "boolean",
+    "datetime",
+    "date",
+    "time",
+    "json",
+    "unknown",
+  ]),
+  nullable: z.boolean().optional(),
+  nativeType: z.string().nullable().optional(),
+  provenance: z.enum(["backend", "manual", "inferred", "derived"]).optional(),
+  reason: z.string().nullable().optional(),
+  derivedFrom: z.array(z.string()).optional(),
+  warnings: z.array(z.string()).optional(),
 });
 
-export type TabularFrame = TabularFrameSourceV1;
+const TabularFrameSourceSchema = z.object({
+  kind: z.string().trim().min(1),
+  id: z.union([z.string(), z.number()]).optional(),
+  label: z.string().optional(),
+  updatedAtMs: z.number().optional(),
+  context: z.record(z.string(), z.unknown()).optional(),
+});
+
+const RawTabularFrameSchema = z.object({
+  status: z.string().optional(),
+  error: z.string().nullable().optional(),
+  columns: z.array(z.string()),
+  rows: z.array(z.record(z.string(), z.unknown())),
+  fields: z.array(TabularFrameFieldSchema).optional(),
+  meta: z.record(z.string(), z.unknown()).optional(),
+  source: TabularFrameSourceSchema.optional(),
+});
+
+export const TabularFrameSchema = RawTabularFrameSchema.transform((frame) => {
+  const { error: rawError, ...rest } = frame;
+  const error = rawError?.trim();
+  return {
+    ...rest,
+    ...(error ? { error } : {}),
+    status: normalizeTabularFrameStatus(frame.status, frame),
+  };
+});
+
+export type TabularFrame = z.infer<typeof TabularFrameSchema>;
+
+function normalizeTabularFrameStatus(
+  status: string | undefined,
+  frame: z.infer<typeof RawTabularFrameSchema>,
+): "idle" | "loading" | "ready" | "error" {
+  if (status === "idle" || status === "loading" || status === "ready" || status === "error") {
+    return status;
+  }
+  if (frame.error?.trim()) return "error";
+  if (frame.columns.length || frame.rows.length) return "ready";
+  return "idle";
+}
 
 export type CompositeResponse = {
   status: "ready" | "error";

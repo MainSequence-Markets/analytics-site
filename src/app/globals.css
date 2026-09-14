@@ -5,8 +5,6 @@
 @import "@dev-mainsequence/command-center-sdk/theme/utilities.css";
 @import "@dev-mainsequence/command-center-sdk/theme/markdown.css";
 @import "@dev-mainsequence/command-center-sdk/theme/ag-grid.css";
-@import "@dev-mainsequence/command-center-sdk/theme/react-flow.css";
-@import "@dev-mainsequence/command-center-sdk/theme/react-grid-layout.css";
 @import "@dev-mainsequence/command-center-sdk/styles.css";
 
 :root {
