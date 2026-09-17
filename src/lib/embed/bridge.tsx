@@ -9,6 +9,7 @@ import { useSessionStore } from "@/stores/session-store";
 import { useActiveUniverseStore } from "@/lib/universe/active-universe-store";
 import type { ActivePortfolioUniverse } from "@/lib/universe/model";
 import {
+  COMMAND_CENTER_BACKEND_REQUEST_TIMEOUT_MS,
   COMMAND_CENTER_CHANNEL,
   COMMAND_CENTER_CONTEXT_VERSION,
   configuredCommandCenterOrigin,
@@ -44,6 +45,8 @@ export function initializeCommandCenterEmbed(): () => void {
     channel: COMMAND_CENTER_CHANNEL,
     hostOrigin: parentOrigin,
     parentWindow: window.parent,
+    credentialRequestTimeoutMs: COMMAND_CENTER_BACKEND_REQUEST_TIMEOUT_MS,
+    webSocketTicketRequestTimeoutMs: COMMAND_CENTER_BACKEND_REQUEST_TIMEOUT_MS,
     onContext: ({ themeId, themeMode, userUid }) => {
       useSessionStore.getState().initialize({
         parentOrigin,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  COMMAND_CENTER_BACKEND_REQUEST_TIMEOUT_MS,
   COMMAND_CENTER_CHANNEL,
   COMMAND_CENTER_CONTEXT_VERSION,
   configuredCommandCenterOrigin,
@@ -22,5 +23,6 @@ describe("Command Center static-site parent context", () => {
   it("uses the published static-site channel and protocol version", () => {
     expect(COMMAND_CENTER_CHANNEL).toBe("mainsequence.analytics-workspace");
     expect(COMMAND_CENTER_CONTEXT_VERSION).toBe(1);
+    expect(COMMAND_CENTER_BACKEND_REQUEST_TIMEOUT_MS).toBe(120_000);
   });
 });

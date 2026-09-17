@@ -6,6 +6,9 @@ import {
 export const COMMAND_CENTER_CHANNEL: StaticSiteIframeChannel =
   "mainsequence.analytics-workspace";
 export const COMMAND_CENTER_CONTEXT_VERSION = STATIC_SITE_IFRAME_PROTOCOL_VERSION;
+// API releases may need more than a minute to cold-start after a deployment. The SDK's
+// ten-second default is appropriate for ordinary RPC, but not for release initialization.
+export const COMMAND_CENTER_BACKEND_REQUEST_TIMEOUT_MS = 120_000;
 
 export function configuredCommandCenterOrigin(
   raw: string | undefined = import.meta.env.VITE_COMMAND_CENTER_ORIGIN,
