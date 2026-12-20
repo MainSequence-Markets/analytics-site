@@ -25,7 +25,10 @@ Development uses Vite on port 3000. `npm run build` performs strict TypeScript v
 the static SPA under `dist/`; `npm run preview` is reserved for local production-build checks.
 
 Embedded builds call FastAPI through the SDK's `fetchFastApi` transport and require the owning
-release's canonical lowercase UID in `VITE_FASTAPI_RESOURCE_RELEASE_UID`. The SDK obtains and
+release's canonical lowercase UID in `VITE_FASTAPI_RESOURCE_RELEASE_UID`. The workflow
+(`.mainsequence/workflows/markets-analytics-site.yaml`, `api_version: "3.0.0"`) names that API by
+repository and key, `{resource_release: {repository: MarketsAnalytics, key: markets-analytics-api}}`,
+and the platform resolves its UID in the site's Environment at every build. The SDK obtains and
 refreshes the narrow delegated credential and resolves the opaque RPC URL. Project code does not
 accept, persist, or forward a user or platform bearer token. Local development explicitly enables
 `VITE_STANDALONE_API_PROXY=true`; the browser calls same-origin `/__local_api` paths and Vite alone
