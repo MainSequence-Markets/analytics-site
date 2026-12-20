@@ -1,17 +1,22 @@
-api_version: 2.1.0
+api_version: "3.0.0"
 name: markets-analytics-site
 resources:
   - key: markets-analytics
-    kind: resource_release
+    kind: static_site
     spec:
-      release_kind: static_site
       name: Markets Analytics
       framework: vite
       output_directory: dist
       routing_mode: spa
       spa_entry_file: /index.html
       build_environment:
-        VITE_FASTAPI_RESOURCE_RELEASE_UID: "f5cb74a8-b9bc-4ff2-933f-d44f1906915d"
+        # The Markets Analytics API by repository and workflow key. Main Sequence resolves it to
+        # that API's release UID in this site's Environment at every build, and rebuilds the site
+        # when the API is re-created.
+        VITE_FASTAPI_RESOURCE_RELEASE_UID:
+          resource_release:
+            repository: MarketsAnalytics
+            key: markets-analytics-api
       automatic_redeployment:
         enabled: true
         tag_regex: null
