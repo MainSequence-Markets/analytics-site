@@ -231,3 +231,8 @@ diagnostics with a prominent summary. An `asset_identifier` URL parameter starts
 automatically and exposes its pending state both in the control panel and navigation rail. Curves
 are selected from the active market-data set by discount, projection, and benchmark role; users do
 not enter internal curve UIDs.
+
+## License
+
+Markets Analytics Frontend is licensed under the PolyForm Shield License 1.0.0. See
+[LICENSE](LICENSE) for the complete terms.
