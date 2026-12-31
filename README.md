@@ -1,8 +1,8 @@
 # Markets Analytics Frontend
 
 Iframe-ready Vite React application for Portfolio Analytics, Fixed Income Analytics, Single
-Security, and Index Studio. Mexico Fund Competition data is one portfolio source for the generic
-portfolio workflows. Extraction and weekly-update state live in the separate
+Security, and Index Studio. The Markets API is the portfolio source for the generic portfolio
+workflows. Extraction and weekly-update state live in the separate
 `frontend_extraction/` application.
 
 The FastAPI backend is owned by the adjacent `marketsanalytics` project. Start that project on
